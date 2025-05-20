@@ -1,4 +1,4 @@
-A class that adds file reading/writing to Ravenscript.
+A class that adds file reading/writing to Ravenscript. Files can only be written to and read from a folder created by the plugin.
 
 # Mod Folders
 Files generated using this class are located in a "files" folder in the user's BepInEx folder. Files are placed in folders named after the source mod's Steam workshop ID. If a mod does not have an associated workshop item a file will be placed in the 0 folder.
