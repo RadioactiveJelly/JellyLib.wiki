@@ -26,6 +26,15 @@ New events are added that are all called at different points of damage calculati
 
 Invoked before any damage calculation is done. Useful for getting raw damage data that is unmodified.
 
+```lua
+DamageSystemExtension.AddOnBeforeLateDamageCalculationEvent(self,Player.actor,"OnBeforeLateDamageCalculation")
+DamageSystemExtension.RemoveOnBeforeLateDamageCalculationEvent(self,Player.actor,"OnBeforeLateDamageCalculation")
+
+--Only works in 0.1.2 and above. The "()" is needed!
+Player.actor.onBeforeActorLateDamageCalculation().AddListener(self,"OnBeforeLateDamageCalculation")
+Player.actor.onBeforeActorLateDamageCalculation().RemoveListener(self,"OnBeforeLateDamageCalculation")
+```
+
 ### onBeforeActorLateDamageCalculation 
 `callback signature: (Actor actor, DamageInfo damageInfo)`
 
