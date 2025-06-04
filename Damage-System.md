@@ -27,12 +27,12 @@ New events are added that are all called at different points of damage calculati
 Invoked before any damage calculation is done. Useful for getting raw damage data that is unmodified.
 
 ```lua
-DamageSystemExtension.AddOnBeforeLateDamageCalculationEvent(self,Player.actor,"OnBeforeLateDamageCalculation")
-DamageSystemExtension.RemoveOnBeforeLateDamageCalculationEvent(self,Player.actor,"OnBeforeLateDamageCalculation")
+DamageSystemExtension.AddOnBeforeDamageCalculationEvent(self,Player.actor,"myCallback")
+DamageSystemExtension.RemoveOnBeforeDamageCalculationEvent(self,Player.actor,"myCallback")
 
 --Only works in 0.1.2 and above. The "()" is needed!
-Player.actor.onBeforeActorLateDamageCalculation().AddListener(self,"OnBeforeLateDamageCalculation")
-Player.actor.onBeforeActorLateDamageCalculation().RemoveListener(self,"OnBeforeLateDamageCalculation")
+Player.actor.onBeforeActorDamageCalculation().AddListener(self,"myCallback")
+Player.actor.onBeforeActorDamageCalculation().RemoveListener(self,"myCallback")
 ```
 
 ### onBeforeActorLateDamageCalculation 
@@ -40,15 +40,42 @@ Player.actor.onBeforeActorLateDamageCalculation().RemoveListener(self,"OnBeforeL
 
 Invoked after Early damage calculation but **before** Late damage calculation. DamageInfo returned here has already been modified by Early modifiers.
 
+```lua
+DamageSystemExtension.AddOnBeforeLateDamageCalculationEvent(self,Player.actor,"myCallback")
+DamageSystemExtension.RemoveOnBeforeLateDamageCalculationEvent(self,Player.actor,"myCallback")
+
+--Only works in 0.1.2 and above. The "()" is needed!
+Player.actor.onBeforeActorLateDamageCalculation ().AddListener(self,"myCallback")
+Player.actor.onBeforeActorLateDamageCalculation ().RemoveListener(self,"myCallback")
+```
+
 ### onAfterActorDamageCalculation
 `callback signature: (Actor actor, DamageInfo damageInfo)`
 
 Invoked after all damage calculation has been done **but before** damage is applied to the actor.
 
+```lua
+DamageSystemExtension.AddOnAfterDamageCalculationEvent(self,Player.actor,"myCallback")
+DamageSystemExtension.RemoveOnAfterDamageCalculationEvent(self,Player.actor,"myCallback")
+
+--Only works in 0.1.2 and above. The "()" is needed!
+Player.actor.onAfterActorDamageCalculation().AddListener(self,"myCallback")
+Player.actor.onAfterActorDamageCalculation().RemoveListener(self,"myCallback")
+```
+
 ### onAfterDamageApplied
 `callback signature: (Actor actor, DamageInfo damageInfo)`
 
 Invoked after all damage calculation is done and applied to the actor.
+
+```lua
+DamageSystemExtension.AddOnAfterDamageAppliedEvent(self,Player.actor,"myCallback")
+DamageSystemExtension.RemoveOnAfterDamageAppliedEvent(self,Player.actor,"myCallback")
+
+--Only works in 0.1.2 and above. The "()" is needed!
+Player.actor.onAfterDamageApplied().AddListener(self,"myCallback")
+Player.actor.onAfterDamageApplied().RemoveListener(self,"myCallback")
+```
 
 ## Order of Operations
 Below is a diagram showing the order of operations done by this extension.
