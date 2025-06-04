@@ -11,7 +11,7 @@ myModifier.DamageCalculationPhase = DamageCalculationPhase.Early
 myModifier.HealthDamageMultiplier = 1.5
 myModifier.BalanceDamageMultiplier = 1
 
---Add an outgoing projectile damage modifier that increases damage dealt by 50% to the player.
+--Add an outgoing projectile damage modifier with an ID "MyModifier" that increases damage dealt by 50% to the player.
 DamageSystemExtension.AddOutgoingDamageModifier(Player.actor, DamageSourceType.Projectile, "MyModifier", myModifier)
 ```
 
